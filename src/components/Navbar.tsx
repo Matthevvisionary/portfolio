@@ -21,7 +21,7 @@ export default function Navbar({skyMode,setSkyMode}:Props){
         <a href="#projects" onClick={(e)=>handleNav(e,'projects')}>Projects</a>
         <a href="#toolkit" onClick={(e)=>handleNav(e,'toolkit')}>Toolkit</a>
         <a href="#about" onClick={(e)=>handleNav(e,'about')}>About</a>
-        <a href="/resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+        <a href={`${import.meta.env.BASE_URL}resume.pdf`} target="_blank" rel="noreferrer">Resume</a>
         <a href="#connect" onClick={(e)=>handleNav(e,'connect')}>Connect</a>
       </div>
       <button aria-label="Toggle Sky Mode" onClick={toggle} className="btn">

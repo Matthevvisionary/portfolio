@@ -9,7 +9,7 @@ export default function Contact(){
         <a href="https://github.com/matthevvisionary" className="btn">GitHub</a>
         <a href="https://www.linkedin.com/in/matthew-king-422b68148/" className="btn">LinkedIn</a>
         <a href="mailto:matthevvisionary@gmail.com" className="btn">Email</a>
-        <a href="/resume.pdf" target="_blank" rel="noreferrer" className="btn">Resume</a>
+        <a href={`${import.meta.env.BASE_URL}resume.pdf`} target="_blank" rel="noreferrer" className="btn">Resume</a>
       </div>
     </section>
   )
