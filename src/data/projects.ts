@@ -10,8 +10,12 @@ export type Project = {
   mockupVideo?: string
   mockupPoster?: string
   hasAudio?: boolean
-  hrefCode?: string
-  hrefDemo?: string
+  actions?: {
+    label: string
+    href?: string
+    variant?: 'primary' | 'ghost' | 'inferno' | 'black'
+    ariaLabel: string
+  }[]
   modalSections: {
     heading: string
     intro?: string
@@ -47,8 +51,14 @@ export const projects: Project[] = [
     mockupAccent:'#7dd3fc',
     mockupVideo:`${import.meta.env.BASE_URL}assets/Daily Wisdom Demo.mp4`,
     mockupPoster:`${import.meta.env.BASE_URL}assets/Daily Wisdom Demo.png`,
-    hrefCode:'https://github.com/Matthevvisionary/Daily-Wisdom',
-    hrefDemo:'#',
+    actions:[
+      {
+        label:'Git Hub',
+        href:'https://github.com/Matthevvisionary/Daily-Wisdom',
+        variant:'primary',
+        ariaLabel:'View the Daily Wisdom code on Git Hub'
+      }
+    ],
     modalSections:[
       {
         heading:'Overview',
@@ -120,8 +130,14 @@ export const projects: Project[] = [
     mockupAccent:'#fbbf24',
     mockupVideo:`${import.meta.env.BASE_URL}assets/YouTube Moodboard Demo.mp4`,
     mockupPoster:`${import.meta.env.BASE_URL}assets/YouTube Moodboard Demo.png`,
-    hrefCode:'https://github.com/Matthevvisionary/youtube-moodboard',
-    hrefDemo:'#',
+    actions:[
+      {
+        label:'Git Hub',
+        href:'https://github.com/Matthevvisionary/youtube-moodboard',
+        variant:'primary',
+        ariaLabel:'View the YouTube Moodboard code on Git Hub'
+      }
+    ],
     modalSections:[
       {
         heading:'Overview',
@@ -166,8 +182,26 @@ export const projects: Project[] = [
     mockupVideo:`${import.meta.env.BASE_URL}assets/Build the Inferno Demo.mp4`,
     mockupPoster:`${import.meta.env.BASE_URL}assets/Build the Inferno Demo.png`,
     hasAudio:true,
-    hrefCode:'https://github.com/Matthevvisionary/build-the-inferno',
-    hrefDemo:'#',
+    actions:[
+      {
+        label:'Git Hub',
+        href:'https://github.com/Matthevvisionary/build-the-inferno',
+        variant:'primary',
+        ariaLabel:'View the Build the Inferno code on Git Hub'
+      },
+      {
+        label:'Live Demo',
+        href:'https://matthevvisionary.github.io/build-the-inferno/',
+        variant:'black',
+        ariaLabel:'Play the Build the Inferno live demo'
+      },
+      {
+        label:'View Design Case Study',
+        href:`${import.meta.env.BASE_URL}case-studies/build-the-inferno/`,
+        variant:'inferno',
+        ariaLabel:'View the Build the Inferno design case study'
+      }
+    ],
     modalSections:[
       {
         heading:'Overview',
@@ -223,8 +257,13 @@ export const projects: Project[] = [
     mockupAccent:'#7dd3fc',
     mockupVideo:`${import.meta.env.BASE_URL}assets/Swipe File Demo.mp4`,
     mockupPoster:`${import.meta.env.BASE_URL}assets/Swipe File Demo.png`,
-    hrefCode:'#',
-    hrefDemo:'#',
+    actions:[
+      {
+        label:'Git Hub',
+        variant:'primary',
+        ariaLabel:'Swipe File Git Hub repository coming soon'
+      }
+    ],
     modalSections:[
       {
         heading:'Overview',

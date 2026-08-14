@@ -50,32 +50,63 @@ export default function ProjectModal({project,onClose}:{project:Project; onClose
         </header>
 
         <div className="project-modal-body">
-          <div className="project-modal-video-frame">
-            {project.mockupVideo ? (
-              <>
-                <video
-                  ref={videoRef}
-                  key={project.id}
-                  src={project.mockupVideo}
-                  poster={project.mockupPoster}
-                  autoPlay
-                  muted
-                  controls
-                  playsInline
-                  preload="auto"
-                  onVolumeChange={(event)=>setIsMuted(event.currentTarget.muted)}
-                />
-                {project.hasAudio ? (
-                  <button type="button" className="project-modal-mute" onClick={toggleMute}>
-                    {isMuted ? 'Unmute' : 'Mute'}
-                  </button>
-                ) : null}
-              </>
-            ) : (
-              <div className="project-modal-fallback" style={{background:project.mockupColor ?? '#0b2a44',color:project.mockupAccent ?? '#9fcff6'}}>
-                {project.mockupText ?? project.title}
+          <div className="project-modal-media">
+            <div className="project-modal-video-frame">
+              {project.mockupVideo ? (
+                <>
+                  <video
+                    ref={videoRef}
+                    key={project.id}
+                    src={project.mockupVideo}
+                    poster={project.mockupPoster}
+                    autoPlay
+                    muted
+                    controls
+                    playsInline
+                    preload="auto"
+                    onVolumeChange={(event)=>setIsMuted(event.currentTarget.muted)}
+                  />
+                  {project.hasAudio ? (
+                    <button type="button" className="project-modal-mute" onClick={toggleMute}>
+                      {isMuted ? 'Unmute' : 'Mute'}
+                    </button>
+                  ) : null}
+                </>
+              ) : (
+                <div className="project-modal-fallback" style={{background:project.mockupColor ?? '#0b2a44',color:project.mockupAccent ?? '#9fcff6'}}>
+                  {project.mockupText ?? project.title}
+                </div>
+              )}
+            </div>
+
+            {project.actions?.length ? (
+              <div className="project-modal-actions" aria-label={`${project.title} project links`}>
+                {project.actions.map(action=> (
+                  action.href ? (
+                    <a
+                      key={action.label}
+                      href={action.href}
+                      className={`btn btn-${action.variant ?? 'ghost'}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={action.ariaLabel}
+                    >
+                      {action.label}
+                    </a>
+                  ) : (
+                    <span
+                      key={action.label}
+                      className={`btn btn-${action.variant ?? 'ghost'} is-disabled`}
+                      aria-disabled="true"
+                      aria-label={action.ariaLabel}
+                      title="Coming soon"
+                    >
+                      {action.label}
+                    </span>
+                  )
+                ))}
               </div>
-            )}
+            ) : null}
           </div>
 
           <div className="project-modal-content">
@@ -118,14 +149,6 @@ export default function ProjectModal({project,onClose}:{project:Project; onClose
               </div>
             ))}
 
-            <div className="project-modal-actions">
-              {project.hrefCode && project.hrefCode !== '#' ? (
-                <a href={project.hrefCode} className="btn btn-primary" target="_blank" rel="noreferrer" aria-label={`View code for ${project.title}`}>GitHub</a>
-              ) : null}
-              {project.hrefDemo && project.hrefDemo !== '#' ? (
-                <a href={project.hrefDemo} className="btn btn-ghost" target="_blank" rel="noreferrer" aria-label={`View live demo for ${project.title}`}>Live Demo</a>
-              ) : null}
-            </div>
           </div>
         </div>
       </section>
