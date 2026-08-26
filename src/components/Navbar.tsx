@@ -1,8 +1,15 @@
 import React from 'react'
 
-type Props = { skyMode: string; setSkyMode: (v:string)=>void }
+type Props = {
+  skyMode: 'day' | 'night'
+  setSkyMode: (value:'day' | 'night')=>void
+}
 
 export default function Navbar({skyMode,setSkyMode}:Props){
+  const handleTop = (e:React.MouseEvent<HTMLAnchorElement>)=>{
+    e.preventDefault()
+    window.scrollTo({top:0,behavior:'smooth'})
+  }
   const handleNav = (e:React.MouseEvent, id:string)=>{
     e.preventDefault()
     const el = document.getElementById(id)
@@ -16,9 +23,9 @@ export default function Navbar({skyMode,setSkyMode}:Props){
 
   return (
     <div className="nav-pill glass">
-      <div className="nav-brand">Matthew King</div>
+      <a className="nav-brand" href="#hero" onClick={handleTop}>Matthew King</a>
       <div className="nav-links">
-        <a href="#projects" onClick={(e)=>handleNav(e,'projects')}>Projects</a>
+        <a className="nav-projects-link" href="#projects" onClick={(e)=>handleNav(e,'projects')}>Projects</a>
         <a href="#toolkit" onClick={(e)=>handleNav(e,'toolkit')}>Toolkit</a>
         <a href="#about" onClick={(e)=>handleNav(e,'about')}>About</a>
         <a href={`${import.meta.env.BASE_URL}resume.pdf`} target="_blank" rel="noreferrer">Resume</a>

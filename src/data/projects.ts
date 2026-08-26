@@ -262,6 +262,11 @@ export const projects: Project[] = [
         label:'Git Hub',
         variant:'primary',
         ariaLabel:'Swipe File Git Hub repository coming soon'
+      },
+      {
+        label:'Download (Coming Soon)',
+        variant:'black',
+        ariaLabel:'Swipe File download coming soon'
       }
     ],
     modalSections:[
