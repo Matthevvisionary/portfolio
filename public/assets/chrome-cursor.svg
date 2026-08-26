@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="chrome" x1="4" y1="3" x2="23" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.24" stop-color="#aeb8c7"/>
+      <stop offset="0.48" stop-color="#f8fbff"/>
+      <stop offset="0.7" stop-color="#687384"/>
+      <stop offset="1" stop-color="#dce3ec"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="5" y1="4" x2="22" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f9fcff"/>
+      <stop offset="0.5" stop-color="#5b6472"/>
+      <stop offset="1" stop-color="#151a22"/>
+    </linearGradient>
+    <filter id="shadow" x="-35%" y="-35%" width="180%" height="180%">
+      <feDropShadow dx="1" dy="1.5" stdDeviation="1" flood-color="#000000" flood-opacity="0.58"/>
+    </filter>
+  </defs>
+  <path d="M5 1 28.6 23.2c.85.8.28 2.2-.9 2.2H14.8l-8.1 5.65c-.85.6-2.1-.02-2.1-1.07V2.05C4.6 1.15 4.9.92 5 1Z" fill="url(#chrome)" stroke="url(#edge)" stroke-width="1.35" stroke-linejoin="round" filter="url(#shadow)"/>
+</svg>

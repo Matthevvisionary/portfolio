@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="chrome" x1="4" y1="3" x2="23" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.22" stop-color="#bac3cf"/>
+      <stop offset="0.46" stop-color="#fff8ef"/>
+      <stop offset="0.7" stop-color="#8d7464"/>
+      <stop offset="1" stop-color="#f1d0b7"/>
+    </linearGradient>
+    <linearGradient id="hot-edge" x1="4" y1="3" x2="23" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff7e8"/>
+      <stop offset="0.52" stop-color="#ff8a24"/>
+      <stop offset="1" stop-color="#a62600"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="240%" height="240%">
+      <feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="#ff5a00" flood-opacity="0.82"/>
+      <feDropShadow dx="1" dy="1.5" stdDeviation="0.9" flood-color="#000000" flood-opacity="0.72"/>
+    </filter>
+  </defs>
+  <path d="M5 1 28.6 23.2c.85.8.28 2.2-.9 2.2H14.8l-8.1 5.65c-.85.6-2.1-.02-2.1-1.07V2.05C4.6 1.15 4.9.92 5 1Z" fill="url(#chrome)" stroke="url(#hot-edge)" stroke-width="1.45" stroke-linejoin="round" filter="url(#glow)"/>
+</svg>

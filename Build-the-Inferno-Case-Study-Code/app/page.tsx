@@ -32,6 +32,21 @@ const researchReferences = [
   },
 ];
 
+const inspirationReferences = [
+  {
+    src: `${import.meta.env.BASE_URL}assets/Build the Inferno Inspiration 1.png`,
+    title: "Theatrical Rock Styling",
+    description: "Face paint, black leather, and fire",
+    alt: "Theatrical rock performers in leather and face paint surrounded by fire",
+  },
+  {
+    src: `${import.meta.env.BASE_URL}assets/Build the Inferno Inspiration 2.jpg`,
+    title: "Arena-Rock Performance",
+    description: "Armor, spikes, stage fire, and high-contrast makeup",
+    alt: "Rock musician performing in armor and face paint beside a stage flame",
+  },
+];
+
 function InfernoMark({ compact = false }: { compact?: boolean }) {
   return <div className={`inferno-mark ${compact ? "compact" : ""}`} aria-label="Build the Inferno"><span>BUILD THE</span><strong>INFERNO</strong></div>;
 }
@@ -50,17 +65,29 @@ function MenuStudy({ level = 100, label = "Final direction" }: { level?: number;
 }
 
 export default function Home() {
-  const [active, setActive] = useState(5);
+  const [active, setActive] = useState(0);
   const [activeReference, setActiveReference] = useState<number | null>(null);
+  const [activeGallery, setActiveGallery] = useState<"inspiration" | "research" | null>(null);
   const current = iterations[active];
-  const selectedReference = activeReference === null ? null : researchReferences[activeReference];
+  const activeReferences = activeGallery === "inspiration" ? inspirationReferences : researchReferences;
+  const selectedReference = activeReference === null ? null : activeReferences[activeReference];
+
+  const openGallery = (gallery: "inspiration" | "research", index: number) => {
+    setActiveGallery(gallery);
+    setActiveReference(index);
+  };
+
+  const closeGallery = () => {
+    setActiveReference(null);
+    setActiveGallery(null);
+  };
 
   const showPreviousReference = () => {
-    setActiveReference((index) => index === null ? 0 : (index - 1 + researchReferences.length) % researchReferences.length);
+    setActiveReference((index) => index === null ? 0 : (index - 1 + activeReferences.length) % activeReferences.length);
   };
 
   const showNextReference = () => {
-    setActiveReference((index) => index === null ? 0 : (index + 1) % researchReferences.length);
+    setActiveReference((index) => index === null ? 0 : (index + 1) % activeReferences.length);
   };
 
   useEffect(() => {
@@ -70,12 +97,15 @@ export default function Home() {
     document.body.style.overflow = "hidden";
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setActiveReference(null);
+      if (event.key === "Escape") {
+        setActiveReference(null);
+        setActiveGallery(null);
+      }
       if (event.key === "ArrowLeft") {
-        setActiveReference((index) => index === null ? 0 : (index - 1 + researchReferences.length) % researchReferences.length);
+        setActiveReference((index) => index === null ? 0 : (index - 1 + activeReferences.length) % activeReferences.length);
       }
       if (event.key === "ArrowRight") {
-        setActiveReference((index) => index === null ? 0 : (index + 1) % researchReferences.length);
+        setActiveReference((index) => index === null ? 0 : (index + 1) % activeReferences.length);
       }
     };
 
@@ -133,7 +163,18 @@ export default function Home() {
       <section className="inspiration" id="research">
         <div className="section-head"><div className="section-label">03 / INSPIRATION</div><p>Before designing screens, I defined the world they had to belong to.</p></div>
         <div className="mood-grid">
-          <article className="mood-card mood-fire"><span className="card-number">A / 01</span><div className="mood-art armor"><i /><i /><i /></div><h3>THEATRICAL ROCK</h3><p>Face paint, armor, spikes, black leather, and fire. The menu needed the energy of a stage entrance—not a utility screen.</p></article>
+          <article className="mood-card mood-fire">
+            <span className="card-number">A / 01</span>
+            <div className="mood-art inspiration-collage">
+              {inspirationReferences.map((reference, index) => (
+                <button key={reference.src} type="button" className={`inspiration-image${index === 0 ? " is-cropped" : ""}`} onClick={() => openGallery("inspiration", index)} aria-label={`Enlarge ${reference.title} inspiration image`}>
+                  <img src={reference.src} alt={reference.alt} />
+                </button>
+              ))}
+            </div>
+            <h3>THEATRICAL ROCK</h3>
+            <p>Face paint, armor, spikes, black leather, and fire. The menu needed the energy of a stage entrance—not a utility screen.</p>
+          </article>
           <article className="mood-card mood-metal"><span className="card-number">A / 02</span><div className="mood-art chrome"><span>LOUD</span></div><h3>METAL + HEAT</h3><p>Chrome lettering, directional light, worn surfaces, and orange flame established the material system.</p></article>
         </div>
       </section>
@@ -143,7 +184,7 @@ export default function Home() {
         <div className="reference-strip">
           {researchReferences.map((reference, index) => (
             <article key={reference.title}>
-              <button type="button" className="reference-visual" onClick={() => setActiveReference(index)} aria-label={`Enlarge ${reference.title} reference`}>
+              <button type="button" className="reference-visual" onClick={() => openGallery("research", index)} aria-label={`Enlarge ${reference.title} reference`}>
                 <img src={reference.src} alt={reference.alt} />
               </button>
               <h3>{reference.title}</h3>
@@ -159,16 +200,16 @@ export default function Home() {
       </section>
 
       {selectedReference ? (
-        <div className="reference-lightbox" role="presentation" onMouseDown={() => setActiveReference(null)}>
+        <div className="reference-lightbox" role="presentation" onMouseDown={closeGallery}>
           <section className="reference-lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="reference-lightbox-title" onMouseDown={(event) => event.stopPropagation()}>
-            <button type="button" className="reference-lightbox-close" onClick={() => setActiveReference(null)} aria-label="Close enlarged research image" autoFocus>×</button>
+            <button type="button" className="reference-lightbox-close" onClick={closeGallery} aria-label="Close enlarged gallery image" autoFocus>×</button>
             <div className="reference-lightbox-stage">
               <button type="button" className="reference-lightbox-arrow is-previous" onClick={showPreviousReference} aria-label="View previous research image">←</button>
               <img src={selectedReference.src} alt={selectedReference.alt} />
               <button type="button" className="reference-lightbox-arrow is-next" onClick={showNextReference} aria-label="View next research image">→</button>
             </div>
             <div className="reference-lightbox-caption">
-              <span>{String(activeReference! + 1).padStart(2, "0")} / {String(researchReferences.length).padStart(2, "0")}</span>
+              <span>{String(activeReference! + 1).padStart(2, "0")} / {String(activeReferences.length).padStart(2, "0")}</span>
               <div>
                 <h2 id="reference-lightbox-title">{selectedReference.title}</h2>
                 <p>{selectedReference.description}</p>

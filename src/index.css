@@ -225,6 +225,7 @@ body.modal-open{overflow:hidden;}
   position:fixed;
   top:0;
   left:50%;
+  box-sizing:border-box;
   width:min(1100px, calc(100% - 32px));
   max-width:1100px;
   margin:0;
@@ -237,6 +238,18 @@ body.modal-open{overflow:hidden;}
   justify-content:space-between;
   z-index:40;
   transform:translateX(-50%);
+}
+.nav-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:12px;
 }
 .nav-pill.glass,
 .sky-wrapper.night .nav-pill.glass{
@@ -262,7 +275,18 @@ body.modal-open{overflow:hidden;}
   border:1px solid rgba(255,255,255,0.18);
   color:#fff;
 }
-@media (max-width:640px){.nav-links{display:none}}
+@media (max-width:760px){
+  .nav-pill{
+    width:calc(100% - 24px);
+    padding:10px 16px;
+  }
+  .nav-brand{
+    font-size:0.9rem;
+  }
+  .nav-links{
+    display:none;
+  }
+}
 
 .project-modal-backdrop{
   position:fixed;

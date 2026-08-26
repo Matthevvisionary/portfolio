@@ -16,8 +16,8 @@ export default function Navbar({skyMode,setSkyMode}:Props){
 
   return (
     <div className="nav-pill glass">
-      <div style={{display:'flex',alignItems:'center',gap:12,fontWeight:700}}>Matthew King</div>
-      <div style={{display:'flex',gap:12,alignItems:'center'}} className="nav-links">
+      <div className="nav-brand">Matthew King</div>
+      <div className="nav-links">
         <a href="#projects" onClick={(e)=>handleNav(e,'projects')}>Projects</a>
         <a href="#toolkit" onClick={(e)=>handleNav(e,'toolkit')}>Toolkit</a>
         <a href="#about" onClick={(e)=>handleNav(e,'about')}>About</a>
