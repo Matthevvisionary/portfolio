@@ -278,13 +278,22 @@ body.modal-open{overflow:hidden;}
 @media (max-width:760px){
   .nav-pill{
     width:calc(100% - 24px);
-    padding:10px 16px;
+    padding:8px 12px 10px;
+    display:grid;
+    grid-template-columns:1fr auto;
+    row-gap:7px;
   }
   .nav-brand{
     font-size:0.9rem;
   }
   .nav-links{
-    display:none;
+    grid-column:1 / -1;
+    display:flex;
+    justify-content:space-between;
+    gap:6px;
+    width:100%;
+    font-size:clamp(0.62rem, 2.7vw, 0.72rem);
+    letter-spacing:0.02em;
   }
 }
 
