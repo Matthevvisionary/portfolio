@@ -4,13 +4,9 @@ import type {Project} from '../data/projects'
 import ProjectCard from './ProjectCard'
 import ProjectModal from './ProjectModal'
 
-const projectPathPrefix = '/projects/'
-
 function projectFromPath(){
-  const path = window.location.pathname
-  if(!path.startsWith(projectPathPrefix)) return null
-  const id = decodeURIComponent(path.slice(projectPathPrefix.length))
-  return projects.find(project=>project.id === id) ?? null
+  const id = new URLSearchParams(window.location.search).get('project')
+  return projects.find(project => project.id === id) ?? null
 }
 
 export default function Projects(){
@@ -19,7 +15,7 @@ export default function Projects(){
 
   const openProject = useCallback((project: Project)=>{
     setSelectedProject(project)
-    window.history.pushState({projectId: project.id}, '', `${projectPathPrefix}${encodeURIComponent(project.id)}`)
+    window.history.pushState({projectId: project.id}, '', `/?project=${encodeURIComponent(project.id)}`)
   },[])
 
   const closeProject = useCallback(()=>{
