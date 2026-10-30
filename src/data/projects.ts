@@ -57,6 +57,12 @@ export const projects: Project[] = [
         href:'https://github.com/Matthevvisionary/Daily-Wisdom',
         variant:'primary',
         ariaLabel:'View the Daily Wisdom code on Git Hub'
+      },
+      {
+        label:'DEPLOYED SITE',
+        href:'https://matthevvisionary.github.io/Daily-Wisdom/',
+        variant:'black',
+        ariaLabel:'View the Daily Wisdom deployed site'
       }
     ],
     modalSections:[
